@@ -5,7 +5,7 @@ from datetime import datetime
 from functools import wraps
 
 app = Flask(__name__)
-app.secret_key = 'mindi-secret-key-change-in-production-2024'  # Change this in production!
+app.secret_key = 'Hope-secret-key-change-in-production-2025'  # Change this in production!
 
 # ===================================
 # Authentication Decorator

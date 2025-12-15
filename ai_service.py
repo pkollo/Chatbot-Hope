@@ -2,7 +2,7 @@ import requests
 import json
 from datetime import datetime
 
-OPENROUTER_API_KEY = ""
+OPENROUTER_API_KEY = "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"
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "x-ai/grok-4.1-fast:free"
 
@@ -30,7 +30,7 @@ def generate_mood_insight(mood_data, journal_entries):
         journal_summary.append(content)
     
     # Create prompt for AI
-    prompt = f"""You are Mindi, an empathetic AI mental health companion. Analyze the user's recent emotional patterns and provide supportive, actionable insights.
+    prompt = f"""You are Hope, an empathetic AI mental health companion. Analyze the user's recent emotional patterns and provide supportive, actionable insights.
 
 Recent Moods: {', '.join(mood_summary) if mood_summary else 'No recent mood data'}
 
@@ -99,7 +99,7 @@ def analyze_journal_entry(entry_content, conversation_history=None):
     
     messages.append({
         "role": "user",
-        "content": f"""As Mindi, an empathetic mental health companion, respond to this journal entry with warmth and understanding:
+        "content": f"""As Hope, an empathetic mental health companion, respond to this journal entry with warmth and understanding:
 
 "{entry_content}"
 
@@ -156,7 +156,7 @@ def get_personalized_suggestion(mood_type, intensity):
     """
     prompt = f"""The user is feeling {mood_type} with an intensity of {intensity}/10. 
     
-As Mindi, provide ONE brief, actionable suggestion (1-2 sentences) to support their emotional well-being right now. Be warm and encouraging."""
+As Hope, provide ONE brief, actionable suggestion (1-2 sentences) to support their emotional well-being right now. Be warm and encouraging."""
 
     try:
         response = requests.post(
